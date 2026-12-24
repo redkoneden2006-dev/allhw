@@ -1,6 +1,6 @@
 # Кто и в каких изданиях цитирует «Логико-философский трактат» Людвига Витгенштейна
 
-Итоговый проект по курсу **[miniDH-scraping](https://minidegree-dh.github.io/miniDH-scraping/project.html).
+Итоговый проект по курсу **[miniDH-scraping](https://minidegree-dh.github.io/miniDH-scraping/project.html)**.
 
 - **Дата сбора данных:** 24 декабря 2026 г.
 - **Объём датасета:** **3 399 уникальных цитирующих публикаций** и **3 456 уникальных связей цитирования** по **18 отобранным изданиям и переводам** *Tractatus Logico-Philosophicus*.
