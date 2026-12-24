@@ -1,10 +1,10 @@
 # Кто и в каких изданиях цитирует «Логико-философский трактат» Людвига Витгенштейна
 
-Итоговый проект по курсу **[miniDH-scraping](https://minidegree-dh.github.io/miniDH-scraping/project.html)** (способ сбора: **вариант 1 — сбор через API из двух независимых источников**).
+Итоговый проект по курсу **[miniDH-scraping](https://minidegree-dh.github.io/miniDH-scraping/project.html).
 
 - **Дата сбора данных:** 24 декабря 2026 г.
-- **Объём датасета:** **3 399 уникальных цитирующих публикаций** (`data/citing_works.csv`) и **3 456 уникальных связей цитирования** (`data/citation_edges.csv`) по **18 отобранным изданиям и переводам** *Tractatus Logico-Philosophicus* (`data/editions.csv`).
-- **Диапазон лет цитирующих работ:** 1924–2026 гг. (медиана — 2016 г.).
+- **Объём датасета:** **3 399 уникальных цитирующих публикаций** и **3 456 уникальных связей цитирования** по **18 отобранным изданиям и переводам** *Tractatus Logico-Philosophicus*.
+- **Диапазон лет цитирующих работ:** 1924–2026 гг.
 - **Основные источники:** [OpenAlex API](https://api.openalex.org/) (CC0) и [OpenCitations Index v2 / Meta v1 API](https://api.opencitations.net/) (CC0). Дополнительно подготовлен скрипт `scripts/04_collect_semanticscholar.py` для [Semantic Scholar Graph API](https://api.semanticscholar.org/) по записи из условия задания (`CorpusID: 170285990`, см. раздел «Ограничения»).
 
 ---
@@ -198,54 +198,3 @@
 - **OpenAlex API:** метаданные распространяются под лицензией **CC0 1.0** (public domain).
 - **OpenCitations Index v2 / Meta v1 API:** данные распространяются под лицензией **CC0 1.0**.
 - Данный датасет содержит только библиографические метаданные и идентификаторы цитирования (полные тексты статей не собираются и не распространяются).
-
----
-
-## 9. Структура репозитория и порядок запуска
-
-Код переписан преимущественно на инструментах из семинаров курса (`requests`, `json`, `time`, `pathlib`, `re`, `collections.Counter`, `pandas`, `numpy`, `matplotlib.pyplot`), разделён на **8 смысловых блоков** в `tractatus_project.py`, `tractatus_project.ipynb` (со всеми 4 встроенными графиками прямо в выводе ячейки запуска) и `CODE_BLOCKS.md`. Правило `*.token` добавлено в `.gitignore`.
-
-```text
-tractatus-citations/
-├── tractatus_project.py              # Единый скрипт, разделённый на 8 смысловых блоков
-├── tractatus_project.ipynb           # Colab-ноутбук (8 блоков + 4 встроенных графика в output)
-├── CODE_BLOCKS.md                    # Удобный разбор всех 8 блоков кода с пояснениями
-├── .gitignore                        # Правило *.token для защиты API-ключей
-├── data/
-│   ├── editions.csv                      # Реестр 18 изданий/переводов Трактата
-│   ├── citation_edges.csv                # 3 456 связей «цитирующая работа → издание»
-│   ├── citing_works.csv                  # 3 399 уникальных цитирующих публикаций
-│   ├── manual_check_sample.csv           # Воспроизводимая выборка sample(10, random_state=1)
-│   ├── summary_by_edition.csv            # Сводка по изданиям (OpenAlex vs OpenCitations)
-│   ├── summary_by_language_matrix.csv    # Матрица «язык автора × язык издания»
-│   ├── summary_by_year.csv               # Динамика по годам (1980–2026)
-│   ├── quality_report.json               # Автоматический отчёт проверки качества
-│   ├── openalex_collection_log.json      # Лог полноты сбора OpenAlex
-│   ├── opencitations_collection_log.json # Лог полноты сбора OpenCitations
-│   ├── raw_openalex.jsonl                # Сырые ответы OpenAlex API
-│   ├── raw_opencitations.jsonl           # Сырые ответы OpenCitations Index v2
-│   └── raw_opencitations_meta.jsonl      # Сырые ответы OpenCitations Meta v1
-├── figures/
-│   ├── 01_citations_by_edition.png
-│   ├── 02_dynamics_by_year.png
-│   ├── 03_source_overlap_and_languages.png
-│   └── 04_disciplines_and_countries.png
-├── requirements.txt
-├── README.md
-└── AI_LOG.md
-```
-
-### Воспроизведение сбора
-```bash
-pip install -r requirements.txt
-
-# Вариант 1: запустить весь пайплайн одним скриптом
-# (при наличии raw_*.jsonl повторные запросы к API пропускаются — «вежливый сбор»)
-python tractatus_project.py
-
-# Вариант 2: открыть пошаговую тетрадку
-jupyter notebook tractatus_project.ipynb
-
-# Опционально: для Semantic Scholar положите ключ в файл semantic_scholar.token
-# (он игнорируется git благодаря правилу *.token в .gitignore)
-```
